@@ -1,5 +1,7 @@
 # Design language
 
+**[See the showcase](https://parithosh.github.io/design-language-collection/)**: [Stone](https://parithosh.github.io/design-language-collection/stone.html) and [Pallu](https://parithosh.github.io/design-language-collection/pallu.html).
+
 One place for parithosh's design language. Two themes share one set of token names, and a dependency-free build generates every output from them:
 
 - **Stone**: the everyday theme for code, tools, docs, and sites. It takes its structure and type from [ethlabs.org](https://ethlabs.org) and its colours from Verdigris by Karan Sharma ([@mrkaran_](https://x.com/mrkaran_)). Limestone is the light mode and Slate the dark one.
