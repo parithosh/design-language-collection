@@ -149,3 +149,18 @@ table.contrast { border-collapse: collapse; width: 100%; font: 400 14px/1.4 var(
 .dash-note { grid-column: 1 / -1; margin: 0; font-size: 11px; color: var(--fg-muted); text-align: right; }
 .fig-gap { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 [data-figures] { margin-top: 8px; }
+
+/* ---- micrographics: one composition, then the set on a hairline grid ---- */
+.mg-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px; padding: 24px; margin-bottom: 32px; border: 1px solid var(--fg); }
+.mg-label svg { display: block; max-width: 100%; height: auto; }
+.mg-wide { flex: 1 1 100%; min-width: 0; overflow: hidden; }
+.mg-wide svg { width: 100%; min-width: 560px; }
+.mg-plate { display: block; background: var(--bg); color: var(--fg); }
+.mg-set { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
+.mg-set li { display: grid; grid-template-rows: 148px auto auto; align-items: center; gap: 4px; padding: 0 12px 12px; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.mg-art { align-self: stretch; display: grid; place-items: center; margin: 0 -12px 6px; padding: 12px; min-width: 0; }
+.mg-art svg { max-width: 100%; }
+.mg-set p { justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0; font: 400 13px/1.4 var(--font-ui); }
+.mg-set b { font-weight: 600; } .mg-set p span { color: var(--fg-muted); }
+.mg-copy { justify-self: start; font: 400 13px/1.4 var(--font-ui); color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .mg-set { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

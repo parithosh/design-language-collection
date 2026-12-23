@@ -37,3 +37,13 @@ When you build UI in a project that uses Stone, load `dist/css/stone.css` and us
 ## Figures
 
 For before-and-after reports, use `lib/figures.mjs`. Ink carries the before and `--signal` the after; grey marks what did not change, and dotted or dashed marks an estimate.
+
+## Micrographics
+
+Small technical marks from `lib/micrographics.mjs`, for page corners, footers, covers, labels and merch.
+
+1. **Draw a real value.** The coordinates, date, commit or numbers must belong to the page. If there is nothing true to show, leave the mark out.
+2. **Keep them small and few.** Show a mark at 64 to 120px, one or two to a view, at an edge or in a corner, never behind text. To make one richer, use a `lockup` or a `strip` rather than adding marks.
+3. **Ink, with one red part.** Draw in `--fg` and set `--mg-hi: var(--signal)`, so red lands on the part that matters: the place on the globe, the peak hour, the largest layer. This red is the exception to one signal per view; go back to plain ink when the page has an error or a destructive action to show. Marks may be round; rule 8 is about interface corners.
+4. **Stone's own mark is `strata`,** a core sample for parts of a whole, such as the languages in a repo.
+5. **A barcode needs dark bars on a light ground to scan.** In Slate, put it inside a `data-mode="light"` panel.

@@ -83,3 +83,6 @@ body {
 .dash-status--quiet { color: #fff; background: var(--ink-soft); }
 .dash-status--bad { color: #fff; background: var(--sindoor); }
 .fig { --fig-title-weight: 400; --fig-grid: var(--line-2); --fig-soft: var(--track); }
+
+/* micrographics: a care label stitched in gold */
+.mg-label { border: 0; border-radius: var(--pl-radius); outline: 1.5px dashed var(--marigold); outline-offset: -9px; padding: 32px; }

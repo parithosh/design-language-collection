@@ -197,3 +197,68 @@ export function figures(root) {
     ].map(([before, after, flag], i) => ({ label: `Item ${String(i + 1).padStart(2, "0")}`, before, after, flag })),
   });
 }
+
+// ---- micrographics: lib/micrographics.mjs with example data ----
+import * as mg from "./lib/micrographics.mjs";
+
+const HOURS = [9, 7, 5, 4, 3, 4, 6, 11, 19, 28, 34, 37, 33, 35, 39, 42, 45, 41, 36, 30, 26, 22, 17, 12];
+const LABELS = HOURS.map((_, h) => `${String(h).padStart(2, "0")}:00`);
+const BERLIN = [52.52, 13.405];
+
+// Pallu lays its marks out as a patchwork of the four cloths.
+const CLOTH = { globe: "peacock", moon: "rani", seal: "marigold", hash: "marigold", weave: "rani", bars: "peacock", trace: "peacock", scale: "marigold", lockup: "rani" };
+
+/** A copy of an SVG with the page's current colours written in, so it keeps them anywhere. */
+function inked(svg) {
+  const copy = svg.cloneNode(true), to = copy.querySelectorAll("*");
+  svg.querySelectorAll("*").forEach((el, i) => {
+    const { fill, stroke } = getComputedStyle(el);
+    if (el.tagName !== "g" && el.tagName !== "svg") Object.assign(to[i].style, { fill, stroke });
+  });
+  return copy.outerHTML;
+}
+
+/** Fill a [data-micrographics] element with one composition in the theme's own voice, then the whole set. */
+export function micrographics(root, theme) {
+  const place = mg.globe({ lat: BERLIN[0], lon: BERLIN[1] });
+  const night = mg.moon({ date: "2026-12-14T20:00Z" });
+  // Scanners want dark bars on a light ground, so in Slate the barcode keeps a Limestone plate.
+  const code = `<span class="mg-plate" data-mode="light">${mg.barcode({ text: "DL-2026" })}</span>`;
+  const set = [
+    ["globe", "A place", place],
+    ["moon", "A date", night],
+    ["dial", "A share", mg.dial({ value: 72 })],
+    ["seal", "A line of text", mg.seal({ text: "Made slowly in Berlin" })],
+    ["hash", "Any text", mg.hash({ text: "design-language" })],
+    theme === "stone"
+      ? ["strata", "Parts of a whole", mg.strata({ parts: [{ label: "JS", value: 46 }, { label: "CSS", value: 27 }, { label: "HTML", value: 16 }, { label: "MD", value: 11 }] })]
+      : ["weave", "A name", mg.weave({ text: "Marigold" })],
+    ...(theme === "pallu" ? [["rosette", "Twelve months", mg.rosette({ values: [4, 5, 7, 8, 10, 12, 11, 9, 8, 6, 5, 6] })]] : []),
+    ["bars", "A day", mg.bars({ values: HOURS, labels: LABELS })],
+    ["trace", "A series", mg.trace({ values: SERIES[0].values })],
+    ["scale", "A reading", mg.scale({ from: 0, to: 40, value: 23.5, unit: "°C" })],
+    ["barcode", "A short code", code],
+    ...(theme === "stone" ? [["strip", "An edge", mg.strip({ text: "Edition 12", width: 160 })]] : []),
+    ["lockup", "A mark with type", mg.lockup({ mark: mg.dial({ value: 72 }), lines: ["Tests", "passing"], chip: "v1.0" })],
+  ];
+  const label = theme === "stone"
+    ? `<div class="mg-label">
+        <div>${mg.lockup({ mark: place, lines: ["Berlin", ...mg.coords(...BERLIN)] })}</div>
+        <div>${code}</div>
+        <div class="mg-wide">${mg.strip({ text: "Design language · v1.0 · check passed", width: 560 })}</div>
+      </div>`
+    : `<div class="mg-label" data-mg="rani">
+        <div>${mg.lockup({ mark: mg.weave({ text: "Marigold" }), lines: ["The Marigold", "Circle"], chip: "Dec 2026" })}</div>
+        <div>${mg.seal({ text: "Woven & posted from Berlin", mark: night })}</div>
+        <div class="mg-wide">${mg.strip({ text: "Issue 12 · five weavers · one cloth", width: 560 })}</div>
+      </div>`;
+  root.innerHTML = `${label}
+    <ul class="mg-set">${set.map(([name, from, svg]) => `
+      <li><div class="mg-art"${theme === "pallu" ? ` data-mg="${CLOTH[name] ?? "ivory"}"` : ""}>${svg}</div><p><b>${name}</b><span>${from}</span></p><button class="mg-copy" aria-label="Copy ${name} as SVG">Copy SVG</button></li>`).join("")}</ul>
+    <p class="dash-note">Example data</p>`;
+  // Copy each mark in the mode or fabric on show.
+  root.addEventListener("click", (e) => {
+    const btn = e.target.closest(".mg-copy");
+    if (btn) btn.dataset.copy = inked(btn.closest("li").querySelector("svg"));
+  });
+}

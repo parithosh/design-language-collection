@@ -69,3 +69,11 @@
     margin: 0 auto;
 }
 
+
+/* 5 · micrographic grounds (lib/micrographics.mjs): <div data-mg="rani">…</div>
+ * Each sets a cloth and the threads that read on it, in the current fabric. */
+[data-mg] { background: var(--mg-ground); }
+[data-mg="ivory"] { --mg-ground: var(--ivory); color: var(--rani); --mg-hi: var(--sindoor); --mg-2: var(--marigold); --mg-3: var(--peacock); --mg-fill: var(--marigold); }
+[data-mg="rani"] { --mg-ground: var(--rani); color: var(--on-rani); --mg-hi: var(--marigold); --mg-2: var(--marigold); --mg-3: var(--rani-line); --mg-fill: var(--marigold); }
+[data-mg="peacock"] { --mg-ground: var(--peacock); color: var(--on-peacock); --mg-hi: var(--marigold); --mg-2: var(--marigold); --mg-3: var(--rani); --mg-fill: var(--rani); }
+[data-mg="marigold"] { --mg-ground: var(--marigold); color: var(--rani); --mg-hi: var(--peacock); --mg-2: var(--sindoor); --mg-3: var(--peacock); --mg-fill: var(--ivory); }

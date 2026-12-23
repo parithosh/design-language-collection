@@ -19,6 +19,7 @@
       <a href="#loom">The Loom</a>
       <a href="#charts">Charts</a>
       <a href="#figures">Figures</a>
+      <a href="#micrographics">Micro</a>
       <a href="#motifs">Motifs</a>
       <a href="#use">Use</a>
       <a href="stone.html">Stone</a>
@@ -114,8 +115,16 @@
       <div data-figures></div>
     </section>
 
-    <section id="motifs" class="card">
+    <section id="micrographics" class="card">
       <p class="eyebrow">Chapter five</p>
+      <h2>Micrographics</h2>
+      <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="read">The small print of the cloth: selvedge marks, care labels and stamps. Each one is drawn from a real value, so a name becomes a weave and a year becomes a flower. Pick another fabric to re-dye them.</p>
+      <div data-micrographics></div>
+    </section>
+
+    <section id="motifs" class="card">
+      <p class="eyebrow">Chapter six</p>
       <h2>Motifs</h2>
       <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
       <dl class="motifs">
@@ -131,7 +140,7 @@
     </section>
 
     <section id="use" class="card">
-      <p class="eyebrow">Chapter six</p>
+      <p class="eyebrow">Chapter seven</p>
       <h2>Use</h2>
       <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 <pre class="snippet" id="snip">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/parithosh/design-language-collection@v1/dist/css/pallu.css"&gt;
@@ -147,11 +156,12 @@
   <div class="temple-up" aria-hidden="true"></div>
 
   <script type="module">
-    import { loadJson, contrastRows, copyButtons, dashboards, figures } from "./site.js";
+    import { loadJson, contrastRows, copyButtons, dashboards, figures, micrographics } from "./site.js";
     import { resolve } from "./lib/pallu.mjs";
     copyButtons();
     dashboards();
     figures(document.querySelector("[data-figures]"));
+    micrographics(document.querySelector("[data-micrographics]"), "pallu");
 
     const [spec, contrast, sprite] = await Promise.all([
       loadJson("tokens/pallu.json"),

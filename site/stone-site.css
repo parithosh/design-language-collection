@@ -133,3 +133,4 @@ body {
 .dash-status--quiet { color: var(--fg-muted); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .dash-status--bad { color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
 .pair--wide { grid-template-columns: minmax(0, 1fr); }
+.mg-label, .mg-set { --mg-hi: var(--signal); }

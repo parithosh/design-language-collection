@@ -78,6 +78,13 @@ import { slope } from "@parithosh/design/figures";
 slope(document.querySelector("#fig"), { ticks: [{ value: 1, label: "1 s" }, { value: 60, label: "1 min" }], rows: [{ label: "Build", before: 50, after: 20 }] });
 ```
 
+**Micrographics:** `lib/micrographics.mjs` draws small technical marks from real values: `globe`, `dial`, `scale`, `bars`, `trace`, `moon`, `barcode` (scannable Code 39), `hash`, `seal`, `strip`, `strata`, `weave` and `rosette`, plus `lockup` to set a mark beside type. Each one returns an SVG string, so it works in a page, on a server, or in a script that writes files for print and merch. They draw in one ink, the current text colour, until you set `--mg-hi` for the emphasised part. In Pallu, wrap them in `data-mg="ivory"`, `"rani"`, `"peacock"` or `"marigold"` (from `motifs.css`) for full colour.
+
+```js
+import { globe, coords, lockup } from "@parithosh/design/micrographics";
+document.querySelector("#sig").innerHTML = lockup({ mark: globe({ lat: 52.52, lon: 13.405 }), lines: ["Berlin", ...coords(52.52, 13.405)] });
+```
+
 **Coding agents:** point the project's `AGENTS.md` at `principles/stone.md` or `principles/pallu.md`.
 
 ## Credits
@@ -85,6 +92,7 @@ slope(document.querySelector("#fig"), { ticks: [{ value: 1, label: "1 s" }, { va
 - **Karan Sharma** ([@mrkaran_](https://x.com/mrkaran_)) made Verdigris, the calm "weathered stone and patinated copper" theme that inspired Stone's colours. Stone's palette started from screenshots he shared and was then adjusted so every text pair passes WCAG AA.
 - **[ethlabs.org](https://ethlabs.org)** inspired Stone's layout and type: Outfit, tracked uppercase labels, hairline rules, one large geometric motif, and a single signal red.
 - **Pallu** and its theme engine come from [piecesoflife](https://github.com/parithosh/piecesoflife).
+- **Micrographics:** the idea came from Victor Berriel's [Technical Micrographics](https://shop.berrielbrands.com/pt/micrographics/) and [Puru's merch studies](https://x.com/madebypuru/status/2135321813538496948). Every mark here is original and drawn by code; nothing is copied from the kit, which is a commercial product worth buying if you want finished artwork.
 - **Fonts:** Outfit, Commit Mono, Marcellus, Newsreader and Mukta, each under the SIL Open Font License (see `assets/fonts/licenses/`).
 
 ## License
