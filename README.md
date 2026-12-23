@@ -80,7 +80,7 @@ import { slope } from "@parithosh/design/figures";
 slope(document.querySelector("#fig"), { ticks: [{ value: 1, label: "1 s" }, { value: 60, label: "1 min" }], rows: [{ label: "Build", before: 50, after: 20 }] });
 ```
 
-**Micrographics:** `lib/micrographics.mjs` draws small technical marks from real values: `globe`, `dial`, `scale`, `bars`, `trace`, `moon`, `barcode` (scannable Code 39), `hash`, `seal`, `strip`, `strata`, `weave` and `rosette`, plus `lockup` to set a mark beside type. Each one returns an SVG string, so it works in a page, on a server, or in a script that writes files for print and merch. They draw in one ink, the current text colour, until you set `--mg-hi` for the emphasised part. In Pallu, wrap them in `data-mg="ivory"`, `"rani"`, `"peacock"` or `"marigold"` (from `motifs.css`) for full colour.
+**Micrographics:** `lib/micrographics.mjs` draws small technical marks from real values: `globe`, `dial`, `scale`, `bars`, `trace`, `moon`, `barcode` (scannable Code 39), `hash`, `seal`, `strip`, `strata`, `weave`, `rosette`, `cloth`, `kolam` and `lamps`, plus `lockup` to set a mark beside type. Each one returns an SVG string, so it works in a page, on a server, or in a script that writes files for print and merch. They draw in one ink, the current text colour, until you set `--mg-hi` for the emphasised part. In Pallu, wrap them in `data-mg="ivory"`, `"rani"`, `"peacock"` or `"marigold"` (from `motifs.css`) for full colour.
 
 ```js
 import { globe, coords, lockup } from "@parithosh/design/micrographics";

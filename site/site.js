@@ -206,7 +206,7 @@ const LABELS = HOURS.map((_, h) => `${String(h).padStart(2, "0")}:00`);
 const BERLIN = [52.52, 13.405];
 
 // Pallu lays its marks out as a patchwork of the four cloths.
-const CLOTH = { globe: "peacock", moon: "rani", seal: "marigold", hash: "marigold", weave: "rani", bars: "peacock", trace: "peacock", scale: "marigold", lockup: "rani" };
+const CLOTH = { globe: "peacock", moon: "rani", seal: "marigold", hash: "marigold", weave: "rani", bars: "peacock", trace: "peacock", scale: "marigold", lockup: "rani", cloth: "rani", lamps: "peacock" };
 
 /** A copy of an SVG with the page's current colours written in, so it keeps them anywhere. */
 function inked(svg) {
@@ -233,7 +233,10 @@ export function micrographics(root, theme) {
     theme === "stone"
       ? ["strata", "Parts of a whole", mg.strata({ parts: [{ label: "JS", value: 46 }, { label: "CSS", value: 27 }, { label: "HTML", value: 16 }, { label: "MD", value: 11 }] })]
       : ["weave", "A name", mg.weave({ text: "Marigold" })],
-    ...(theme === "pallu" ? [["rosette", "Twelve months", mg.rosette({ values: [4, 5, 7, 8, 10, 12, 11, 9, 8, 6, 5, 6] })]] : []),
+    ...(theme === "pallu" ? [["rosette", "Twelve months", mg.rosette({ values: [4, 5, 7, 8, 10, 12, 11, 9, 8, 6, 5, 6] })],
+      ["cloth", "An issue's answers", mg.cloth({ answers: [[1, 2, 1, 3], [1, 1, 2, 1], [2, 1, 1, 0], [1, 3, 0, 1], [1, 0, 2, 0]] })],
+      ["kolam", "Five people", mg.kolam({ people: 5 })],
+      ["lamps", "Three of five", mg.lamps({ lit: 3, of: 5 })]] : []),
     ["bars", "A day", mg.bars({ values: HOURS, labels: LABELS })],
     ["trace", "A series", mg.trace({ values: SERIES[0].values })],
     ["scale", "A reading", mg.scale({ from: 0, to: 40, value: 23.5, unit: "°C" })],

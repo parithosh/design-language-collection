@@ -57,5 +57,6 @@ Small technical marks from `lib/micrographics.mjs`, for page corners, footers, c
 1. **Draw a real value.** The coordinates, date, commit or numbers must belong to the page. If there is nothing true to show, leave the mark out.
 2. **Keep them small and few.** Show a mark at 64 to 120px, one or two to a view, at an edge or in a corner, never behind text. To make one richer, use a `lockup` or a `strip` rather than adding marks.
 3. **Use the whole palette.** Put marks on a cloth from `motifs.css`: `data-mg="ivory"`, `"rani"`, `"peacock"` or `"marigold"`. Each one sets the threads that read on it and re-dyes with the fabric. Side by side, vary the cloth like a patchwork. Their type is Commit Mono, the one place Pallu uses it outside code.
-4. **Pallu's own marks are `weave` and `rosette`.** `weave` turns a name into a weaving draft; `rosette` turns a cycle, such as twelve months, into petals. Keep `rosette` on ivory or marigold, where its longest petal gets a colour of its own.
-5. **A barcode needs dark bars on a light ground to scan.** Keep it on the ivory cloth.
+4. **Pallu's own marks are `weave`, `rosette`, `cloth`, `kolam` and `lamps`.** `weave` turns a name into a weaving draft; `rosette` turns a cycle, such as twelve months, into petals. Keep `rosette` on ivory or marigold, where its longest petal gets a colour of its own.
+5. **For groups of people, use `cloth`, `kolam` and `lamps`.** `cloth` weaves everyone's answers into one piece, `kolam` draws one line round everyone, and `lamps` shows how many are in. They show the group, never a person: don't label a thread, a dot or a lamp with a name, and sort `cloth` rows by what they hold.
+6. **A barcode needs dark bars on a light ground to scan.** Keep it on the ivory cloth.
